@@ -1,6 +1,6 @@
 import { PassThrough } from "node:stream";
 
-import archiver from "archiver";
+import { ZipArchive } from "archiver";
 import { NextResponse } from "next/server";
 import { PDFDocument } from "pdf-lib";
 
@@ -88,7 +88,7 @@ export async function GET(request: NextRequest) {
     const docs = await findAuthorizedCertificates(ids, claims);
     if (!docs.length) return unavailable();
     const output = new PassThrough();
-    const archive = archiver("zip", { zlib: { level: 5 } });
+    const archive = new ZipArchive({ zlib: { level: 5 } });
     archive.on("error", () => output.destroy(new Error("Archive failed")));
     archive.pipe(output);
     const included: { ref: DocumentReference; session: string }[] = [];
