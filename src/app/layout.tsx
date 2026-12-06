@@ -84,12 +84,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        <Script
-          id="theme-init"
-          nonce={nonce}
-          strategy="beforeInteractive"
-          suppressHydrationWarning
-        >
+        <Script id="theme-init" nonce={nonce} strategy="beforeInteractive" suppressHydrationWarning>
           {themeInit}
         </Script>
       </head>
@@ -101,8 +96,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           <Suspense>{children}</Suspense>
         </AppProviders>
         <Toaster />
-        {process.env.PLAUSIBLE_DOMAIN &&
-        process.env.PLAUSIBLE_SCRIPT_URL ? (
+        {process.env.PLAUSIBLE_DOMAIN && process.env.PLAUSIBLE_SCRIPT_URL ? (
           <Script
             defer
             data-domain={process.env.PLAUSIBLE_DOMAIN}
