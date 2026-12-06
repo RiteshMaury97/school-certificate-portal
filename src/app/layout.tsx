@@ -1,3 +1,4 @@
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { headers } from "next/headers";
 import Script from "next/script";
 import { Suspense } from "react";
@@ -101,6 +102,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           <Suspense>{children}</Suspense>
         </AppProviders>
         <Toaster />
+        <SpeedInsights />
         {process.env.PLAUSIBLE_DOMAIN &&
         process.env.PLAUSIBLE_SCRIPT_URL ? (
           <Script
