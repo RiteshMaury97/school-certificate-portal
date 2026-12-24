@@ -39,13 +39,13 @@ function buildCsp(nonce: string, allowSameOriginFrame = false): string {
   const authOrigin = authDomain ? `https://${authDomain}` : "";
   return [
     "default-src 'self'",
-    `script-src 'self' 'nonce-${nonce}'${dev ? " 'unsafe-eval'" : ""} https://challenges.cloudflare.com https://www.google.com https://www.gstatic.com https://apis.google.com ${plausibleScriptOrigin}`,
+    `script-src 'self' 'nonce-${nonce}'${dev ? " 'unsafe-eval'" : ""} https://challenges.cloudflare.com https://www.google.com https://www.gstatic.com https://apis.google.com https://www.googletagmanager.com ${plausibleScriptOrigin}`,
     `style-src 'self' ${dev ? "'unsafe-inline'" : `'nonce-${nonce}'`} https://fonts.googleapis.com`,
     `style-src-elem 'self' ${dev ? "'unsafe-inline'" : `'nonce-${nonce}'`} https://fonts.googleapis.com`,
     "style-src-attr 'unsafe-inline'",
-    "img-src 'self' data: blob: https://www.gstatic.com",
+    "img-src 'self' data: blob: https://www.gstatic.com https://www.google-analytics.com https://www.googletagmanager.com",
     "font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com",
-    `connect-src 'self' data: ${dev ? "ws://localhost:* ws://127.0.0.1:*" : ""} https://plausible.io https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firebaseinstallations.googleapis.com https://www.googleapis.com https://www.google.com https://www.gstatic.com https://challenges.cloudflare.com ${telemetryOrigins.join(" ")}`,
+    `connect-src 'self' data: ${dev ? "ws://localhost:* ws://127.0.0.1:*" : ""} https://plausible.io https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firebaseinstallations.googleapis.com https://www.googleapis.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://challenges.cloudflare.com ${telemetryOrigins.join(" ")}`,
     `frame-src 'self' https://challenges.cloudflare.com ${authOrigin}`,
     "object-src 'none'",
     "base-uri 'self'",

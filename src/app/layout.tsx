@@ -87,6 +87,20 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <Script id="theme-init" nonce={nonce} strategy="beforeInteractive" suppressHydrationWarning>
           {themeInit}
         </Script>
+        <Script
+          id="google-tag-manager-init"
+          nonce={nonce}
+          strategy="afterInteractive"
+          suppressHydrationWarning
+        >
+          {`window.dataLayer = window.dataLayer || []; function gtag(){window.dataLayer.push(arguments);} gtag('js', new Date());`}
+        </Script>
+        <Script
+          id="google-tag-manager"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-5HQKQHK5"
+          strategy="afterInteractive"
+          nonce={nonce}
+        />
       </head>
       <body>
         <a className="skip-link" href="#main-content">
